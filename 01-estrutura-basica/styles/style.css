@@ -1,0 +1,168 @@
+/* 1) Reset + Box model previsível */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 2) Base de tipografia e leitura */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222;
+
+  /* Layout geral (Grid) */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* 3) Evitar problemas comuns de responsividade */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  /* Mobile-first: 1 coluna */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+
+  /* padding confortável no mobile */
+  padding: 16px;
+}
+
+/* 4) Header e Footer */
+header {
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+footer {
+  padding: 16px;
+  border-top: 1px solid #ddd;
+}
+
+/* 5) Hierarquia de texto */
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+p {
+  margin-bottom: 8px;
+}
+
+/* 6) Blocos */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* 7) Form responsivo */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+label {
+  font-weight: 600;
+}
+
+textarea,
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+
+  /* evita fonte pequena no iOS e melhora leitura */
+  font-size: 1rem;
+}
+
+button {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 8) Breakpoint: tablet e acima (2 colunas) */
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    padding: 24px;
+  }
+
+  header,
+  footer {
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* 9) Breakpoint: desktop grande (mais respiro) */
+@media (min-width: 1024px) {
+  main {
+    padding: 32px;
+    gap: 40px;
+  }
+}
